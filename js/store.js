@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var KEY = 'anchor_v1'; // storage key kept stable across schema versions
+  var KEY = 'anchor_cloud_v1'; // cloud edition: own key, so it never collides with the no-login site on the same domain
   var GREEN_CRITERION = 3;
 
   var S = blank();

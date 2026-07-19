@@ -3,7 +3,7 @@
    Supabase API calls (auth + sync) are never intercepted — they go straight
    to the network. The Supabase JS library is cached so a signed-in user can
    still boot the app with no connection. */
-var CACHE = 'anchor-v3';
+var CACHE = 'anchor-cloud-v1';
 var SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 var SHELL = [
   './',
@@ -34,7 +34,10 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      // Only clean up our own old caches — the no-login site shares this
+      // domain's cache storage and must be left alone.
+      return Promise.all(keys.filter(function (k) { return k.indexOf('anchor-cloud-') === 0 && k !== CACHE; })
+        .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });

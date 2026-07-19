@@ -1279,8 +1279,8 @@
       'Subjects, chains, progress — all of it, gone from this device' + (cloudOn ? ' and from your cloud account' : '') + '.',
       'Erase everything', true, function () {
       var wipeLocal = function () {
-        localStorage.removeItem('anchor_v1');
-        localStorage.removeItem('anchor_dirty');
+        localStorage.removeItem('anchor_cloud_v1');
+        localStorage.removeItem('anchor_cloud_dirty');
         location.reload();
       };
       if (cloudOn) {

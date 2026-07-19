@@ -15,9 +15,9 @@
 
   var LIB_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
   var TABLE = 'anchor_data';
-  var DIRTY = 'anchor_dirty';    // '1' → local changes not yet confirmed in the cloud
-  var USERKEY = 'anchor_user';   // remembered display username (for offline boots)
-  var UIDKEY = 'anchor_uid';     // which account owns the local cache (shared-device guard)
+  var DIRTY = 'anchor_cloud_dirty';    // '1' → local changes not yet confirmed in the cloud
+  var USERKEY = 'anchor_cloud_user';   // remembered display username (for offline boots)
+  var UIDKEY = 'anchor_cloud_uid';     // which account owns the local cache (shared-device guard)
   var DOMAIN = 'anchor.local';   // usernames become synthetic emails for Supabase auth
 
   var sb = null, user = null;
